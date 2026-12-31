@@ -55,8 +55,8 @@ impl PrefixStore {
         let Some(k) = key else { return };
 
         if self.map.contains_key(k) {
-            if let Some(pos) = self.order.iter().position(|x| x == k) {
-                self.order.remove(pos);
+            if let Some(pos) = self.order.iter().position(|x| x.as_str() == k) {
+                let _ = self.order.remove(pos);
             }
             self.order.push_back(k.to_string());
         } else {
